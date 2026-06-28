@@ -4,6 +4,8 @@ using MarkdownVaultViewer.Core.Interfaces;
 using MarkdownVaultViewer.Core.Services;
 using MarkdownVaultViewer.Infrastructure.FileSystem;
 using MarkdownVaultViewer.Infrastructure.Settings;
+using MarkdownVaultViewer.Infrastructure.Search;
+using MarkdownVaultViewer.Infrastructure.Export;
 using MarkdownVaultViewer.App.ViewModels;
 
 namespace MarkdownVaultViewer.App;
@@ -34,11 +36,14 @@ public partial class App : Application
         // Infrastructure Services
         services.AddSingleton<IVaultService, VaultService>();
         services.AddSingleton<SettingsService>();
+        services.AddSingleton<SearchService>();
+        services.AddSingleton<ExportService>();
         
         // ViewModels
         services.AddSingleton<MainWindowViewModel>();
         services.AddSingleton<BacklinksViewModel>();
         services.AddSingleton<TagsViewModel>();
+        services.AddSingleton<SearchViewModel>();
         
         // Views
         services.AddSingleton<MainWindow>();
@@ -48,6 +53,7 @@ public partial class App : Application
     
     protected override void OnExit(ExitEventArgs e)
     {
+        _serviceProvider?.GetRequiredService<SearchService>()?.Close();
         _serviceProvider?.Dispose();
         base.OnExit(e);
     }
