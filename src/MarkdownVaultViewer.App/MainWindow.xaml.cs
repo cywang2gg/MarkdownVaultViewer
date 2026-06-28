@@ -1,29 +1,30 @@
 using System.Windows;
+using System.Windows.Controls;
+using MarkdownVaultViewer.App.ViewModels;
 
 namespace MarkdownVaultViewer.App;
 
 public partial class MainWindow : Window
 {
-    public MainWindow()
+    private readonly MainWindowViewModel _viewModel;
+    
+    public MainWindow(MainWindowViewModel viewModel)
     {
         InitializeComponent();
-        InitializeMenu();
+        _viewModel = viewModel;
+        DataContext = _viewModel;
     }
     
-    private void InitializeMenu()
+    private void FileTree_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
     {
-        var menu = new Menu();
-        var fileMenu = new MenuItem { Header = "File" };
-        fileMenu.Items.Add(new MenuItem { Header = "Open Vault", Command = new RelayCommand(OpenVault)});
-        menu.Items.Add(fileMenu);
-    }
-    
-    private void OpenVault()
-    {
-        var dialog = new Microsoft.Win32.OpenFolderDialog();
-        if (dialog.ShowDialog() == true)
+        if (e.NewValue is TreeViewItem item && item.Tag is string filePath)
         {
-            // TODO: Load vault
+            _viewModel.OpenNoteCommand.Execute(filePath);
         }
+    }
+    
+    private void Editor_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        _viewModel.UpdatePreviewCommand.Execute(null);
     }
 }

@@ -1,12 +1,50 @@
 using System.Windows;
+using Microsoft.Extensions.DependencyInjection;
+using MarkdownVaultViewer.Core.Interfaces;
+using MarkdownVaultViewer.Core.Services;
+using MarkdownVaultViewer.Infrastructure.FileSystem;
+using MarkdownVaultViewer.App.ViewModels;
 
 namespace MarkdownVaultViewer.App;
 
 public partial class App : Application
 {
+    private ServiceProvider? _serviceProvider;
+    
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        // TODO: 初始化 DI 容器
+        
+        ConfigureServices();
+        
+        var mainWindow = _serviceProvider!.GetRequiredService<MainWindow>();
+        mainWindow.Show();
+    }
+    
+    private void ConfigureServices()
+    {
+        var services = new ServiceCollection();
+        
+        // Core Services
+        services.AddSingleton<IMarkdownRenderService, MarkdownRenderService>();
+        services.AddSingleton<ILogseqParser, LogseqParser>();
+        services.AddSingleton<IObsidianParser, ObsidianParser>();
+        
+        // Infrastructure Services
+        services.AddSingleton<IVaultService, VaultService>();
+        
+        // ViewModels
+        services.AddSingleton<MainWindowViewModel>();
+        
+        // Views
+        services.AddSingleton<MainWindow>();
+        
+        _serviceProvider = services.BuildServiceProvider();
+    }
+    
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _serviceProvider?.Dispose();
+        base.OnExit(e);
     }
 }
