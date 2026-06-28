@@ -9,4 +9,7 @@ public interface IVaultService
     Task CloseVaultAsync();
     Task<List<NoteFile>> GetAllNotesAsync();
     Task<NoteFile?> GetNoteByPathAsync(string path);
+    Task<Vault?> GetVaultAsync();
+    Task<List<NoteFile>> GetNotesByTagAsync(string tagName);
+    Task<List<NoteFile>> GetBacklinksAsync(string pageName);
 }

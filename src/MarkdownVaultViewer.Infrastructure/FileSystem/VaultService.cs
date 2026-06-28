@@ -3,6 +3,14 @@ namespace MarkdownVaultViewer.Infrastructure.FileSystem;
 public class VaultService : IVaultService
 {
     private Vault? _currentVault;
+    private readonly IObsidianParser _obsidianParser;
+    private readonly ILogseqParser _logseqParser;
+    
+    public VaultService(IObsidianParser obsidianParser, ILogseqParser logseqParser)
+    {
+        _obsidianParser = obsidianParser;
+        _logseqParser = logseqParser;
+    }
     
     public async Task<Vault> OpenVaultAsync(string path)
     {
@@ -35,6 +43,27 @@ public class VaultService : IVaultService
         return Task.FromResult(note);
     }
     
+    public Task<Vault?> GetVaultAsync()
+    {
+        return Task.FromResult(_currentVault);
+    }
+    
+    public Task<List<NoteFile>> GetNotesByTagAsync(string tagName)
+    {
+        var notes = _currentVault?.Notes
+            .Where(n => n.Tags.Any(t => t.Name == tagName))
+            .ToList() ?? new List<NoteFile>();
+        return Task.FromResult(notes);
+    }
+    
+    public Task<List<NoteFile>> GetBacklinksAsync(string pageName)
+    {
+        var backlinks = _currentVault?.Notes
+            .Where(n => n.Links.Any(l => l.TargetPage == pageName))
+            .ToList() ?? new List<NoteFile>();
+        return Task.FromResult(backlinks);
+    }
+    
     private async Task LoadNotesAsync(Vault vault)
     {
         var mdFiles = Directory.GetFiles(vault.RootPath, "*.md", SearchOption.AllDirectories);
@@ -51,7 +80,42 @@ public class VaultService : IVaultService
                 LastModified = File.GetLastWriteTime(filePath)
             };
             
+            // Parse based on vault type
+            if (vault.Type == VaultType.Obsidian)
+            {
+                note.FrontMatter = _obsidianParser.ParseFrontMatter(content);
+                note.Links = _obsidianParser.ParseWikiLinks(content);
+                note.Tags = _obsidianParser.ParseTags(content);
+            }
+            else if (vault.Type == VaultType.Logseq)
+            {
+                note.Blocks = _logseqParser.ParseBlocks(content);
+                note.Tags = ExtractLogseqTags(note.Blocks);
+            }
+            
             vault.Notes.Add(note);
         }
+    }
+    
+    private List<Tag> ExtractLogseqTags(List<Block> blocks)
+    {
+        var tags = new List<Tag>();
+        
+        foreach (var block in blocks)
+        {
+            if (block.Properties.TryGetValue("tags", out var tagsValue))
+            {
+                var tagNames = tagsValue.Split(' ', '#')
+                    .Where(t => !string.IsNullOrWhiteSpace(t))
+                    .Select(t => t.Trim());
+                
+                foreach (var tagName in tagNames)
+                {
+                    tags.Add(new Tag { Name = tagName });
+                }
+            }
+        }
+        
+        return tags;
     }
 }
