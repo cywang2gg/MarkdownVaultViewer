@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkdownVaultViewer - 開發書與使用說明書</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .nav {
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .nav a:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        main {
+            padding: 40px;
+        }
+        
+        section {
+            margin-bottom: 60px;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin: 30px 0 15px;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature-card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        code {
+            background: #f1f3f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+        
+        .config-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .config-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .config-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .config-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .status-done {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-progress {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-todo {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .architecture-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            font-family: "Consolas", monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        footer {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 30px 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MarkdownVaultViewer</h1>
+            <p>兼容 Logseq、Obsidian 的 Markdown Viewer & Editor for Windows</p>
+            <p><strong>技術棧:</strong> C# + WPF + .NET 8</p>
+        </header>
+        
+        <nav class="nav">
+            <ul>
+                <li><a href="#overview">專案概覽</a></li>
+                <li><a href="#architecture">架構設計</a></li>
+                <li><a href="#features">功能規劃</a></li>
+                <li><a href="#logseq">Logseq 相容</a></li>
+                <li><a href="#obsidian">Obsidian 相容</a></li>
+                <li><a href="#config">配置設計</a></li>
+                <li><a href="#development">開發指南</a></li>
+                <li><a href="#usage">使用說明</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <!-- 專案概覽 -->
+            <section id="overview">
+                <h2>📋 專案概覽</h2>
+                
+                <div class="highlight-box">
+                    <strong>核心目標：</strong> 提供一個 Windows 原生的知識庫管理工具，完整支援 Logseq graph 與 Obsidian vault 的讀取、編輯、搜尋與預覽。
+                </div>
+                
+                <h3>為什麼開發這個工具？</h3>
+                <ul>
+                    <li>Logseq 和 Obsidian 都是很棒的知識管理工具，但各有特色</li>
+                    <li>很多使用者同時使用兩者，或需要在不同工具間切換</li>
+                    <li>現有工具多半是跨平台 Web 技術，Windows 原生工具較少</li>
+                    <li>需要一個輕量、快速、尊重原始檔案格式的編輯器</li>
+                </ul>
+                
+                <h3>技術選型理由</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>✅ C# + WPF</h4>
+                        <ul>
+                            <li>Windows 原生性能最佳</li>
+                            <li>開發者已有 WinForms 經驗</li>
+                            <li>檔案系統操作方便</li>
+                            <li>可與現有 C# 工具整合</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>✅ .NET 8</h4>
+                        <ul>
+                            <li>長期支援版本（LTS）</li>
+                            <li>性能優化</li>
+                            <li>現代化開發體驗</li>
+                            <li>豐富的 NuGet 生態</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>✅ WebView2</h4>
+                        <ul>
+                            <li>使用現代 Chromium 渲染</li>
+                            <li>支援完整的 HTML/CSS/JS</li>
+                            <li>適合 Markdown 預覽</li>
+                            <li>內建於 Windows 10/11</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>✅ Markdig</h4>
+                        <ul>
+                            <li>C# 最成熟的 Markdown 解析器</li>
+                            <li>支援 GitHub Flavored Markdown</li>
+                            <li>可擴展架構</li>
+                            <li>性能優異</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 架構設計 -->
+            <section id="architecture">
+                <h2>🏗️ 架構設計</h2>
+                
+                <h3>分層架構</h3>
+                <div class="architecture-diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                        UI Layer                              │
+│  ┌─────────────┐  ┌──────────────┐  ┌─────────────────┐   │
+│  │ MainWindow  │  │  FileTree    │  │  EditorPane     │   │
+│  └─────────────┘  └──────────────┘  └─────────────────┘   │
+│  ┌─────────────┐  ┌──────────────┐  ┌─────────────────┐   │
+│  │PreviewPane  │  │ MetadataPane │  │  BacklinkPane   │   │
+│  └─────────────┘  └──────────────┘  └─────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────┐
+│                    Application Layer                        │
+│  ┌──────────────┐  ┌───────────────┐  ┌────────────────┐  │
+│  │ VaultService │  │ FileService   │  │MarkdownService │  │
+│  └──────────────┘  └───────────────┘  └────────────────┘  │
+│  ┌──────────────┐  ┌───────────────┐  ┌────────────────┐  │
+│  │LinkResolver  │  │ SearchService │  │LogseqParser    │  │
+│  └──────────────┘  └───────────────┘  └────────────────┘  │
+│  ┌──────────────┐                                          │
+│  │ObsidianParser│                                          │
+│  └──────────────┘                                          │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────┐
+│                      Domain Layer                           │
+│  Vault, NoteFile, Block, WikiLink, FrontMatter, Tag        │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+┌─────────────────────────────────────────────────────────────┐
+│                   Infrastructure Layer                      │
+│  SQLite Index, File Watcher, Settings, Export              │
+└─────────────────────────────────────────────────────────────┘
+                </div>
+                
+                <h3>核心資料模型</h3>
+                
+                <h4>Vault（知識庫）</h4>
+                <pre><code>public class Vault
+{
+    public string RootPath { get; set; }
+    public VaultType Type { get; set; } // Normal, Obsidian, Logseq
+    public List&lt;NoteFile&gt; Notes { get; set; }
+}</code></pre>
+                
+                <h4>NoteFile（筆記檔案）</h4>
+                <pre><code>public class NoteFile
+{
+    public string FilePath { get; set; }
+    public string Title { get; set; }
+    public string RawMarkdown { get; set; }
+    public FrontMatter FrontMatter { get; set; }
+    public List&lt;WikiLink&gt; Links { get; set; }
+    public List&lt;Tag&gt; Tags { get; set; }
+    public List&lt;Block&gt; Blocks { get; set; } // Logseq
+}</code></pre>
+                
+                <h4>Block（Logseq 區塊）</h4>
+                <pre><code>public class Block
+{
+    public string Id { get; set; }
+    public string Content { get; set; }
+    public int IndentLevel { get; set; }
+    public List&lt;Block&gt; Children { get; set; }
+    public Dictionary&lt;string, string&gt; Properties { get; set; }
+}</code></pre>
+                
+                <h4>WikiLink（雙向連結）</h4>
+                <pre><code>public class WikiLink
+{
+    public string RawText { get; set; }       // [[Page|Alias]]
+    public string TargetPage { get; set; }    // Page
+    public string Alias { get; set; }         // Alias
+    public bool IsEmbed { get; set; }         // ![[image.png]]
+}</code></pre>
+            </section>
+            
+            <!-- 功能規劃 -->
+            <section id="features">
+                <h2>🎯 功能規劃</h2>
+                
+                <h3>Phase 1: MVP Viewer <span class="status-badge status-progress">開發中</span></h3>
+                <table class="config-table">
+                    <thead>
+                        <tr>
+                            <th>功能</th>
+                            <th>狀態</th>
+                            <th>說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Open Vault</td>
+                            <td><span class="status-badge status-progress">進行中</span></td>
+                            <td>開啟資料夾並自動判斷類型（Logseq/Obsidian）</td>
+                        </tr>
+                        <tr>
+                            <td>File Tree</td>
+                            <td><span class="status-badge status-todo">待開發</span></td>
+                            <td>左側檔案樹狀結構</td>
+                        </tr>
+                        <tr>
+                            <td>Markdown Preview</td>
+                            <td><span class="status-badge status-todo">待開發</span></td>
+                            <td>WebView2 即時預覽</td>
+                        </tr>
+                        <tr>
+                            <td>WikiLink 支援</td>
+                            <td><span class="status-badge status-todo">待開發</span></td>
+                            <td>[[Page]] 連結解析與點擊</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Phase 2: Editor</h3>
+                <table class="config-table">
+                    <thead>
+                        <tr>
+                            <th>功能</th>
+                            <th>說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Markdown Editor</td>
+                            <td>AvalonEdit 編輯器，語法高亮</td>
+                        </tr>
+                        <tr>
+                            <td>Split View</td>
+                            <td>左編輯、右預覽</td>
+                        </tr>
+                        <tr>
+                            <td>Auto-save</td>
+                            <td>自動儲存</td>
+                        </tr>
+                        <tr>
+                            <td>Syntax Highlight</td>
+                            <td>Markdown 語法高亮</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Phase 3: Logseq/Obsidian 相容</h3>
+                <table class="config-table">
+                    <thead>
+                        <tr>
+                            <th>功能</th>
+                            <th>說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>YAML Frontmatter</td>
+                            <td>解析與編輯 Obsidian properties</td>
+                        </tr>
+                        <tr>
+                            <td>Logseq Blocks</td>
+                            <td>解析 block tree、TODO/DOING/DONE</td>
+                        </tr>
+                        <tr>
+                            <td>Backlinks</td>
+                            <td>顯示反向連結</td>
+                        </tr>
+                        <tr>
+                            <td>Tags</td>
+                            <td>tag 提取與瀏覽</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Phase 4: Search & Index</h3>
+                <ul>
+                    <li>SQLite FTS5 全文搜尋</li>
+                    <li>Tag 搜尋</li>
+                    <li>Link graph</li>
+                    <li>Recent files</li>
+                </ul>
+            </section>
+            
+            <!-- Logseq 相容 -->
+            <section id="logseq">
+                <h2>📝 Logseq 相容性</h2>
+                
+                <h3>Logseq 架構特點</h3>
+                <ul>
+                    <li><strong>Block-based：</strong> 以 block（列表項）為核心單位</li>
+                    <li><strong>檔案結構：</strong>
+                        <ul>
+                            <li><code>pages/</code> - 一般頁面</li>
+                            <li><code>journals/</code> - 日記</li>
+                            <li><code>logseq/</code> - 設定檔</li>
+                        </ul>
+                    </li>
+                    <li><strong>檔案格式：</strong> Markdown 或 Org-mode</li>
+                </ul>
+                
+                <h3>支援的 Logseq 語法</h3>
+                
+                <h4>Block 層級結構</h4>
+                <pre><code>- 父 block
+  - 子 block
+    - 孫 block</code></pre>
+                
+                <h4>TODO 狀態</h4>
+                <pre><code>- TODO 待辦事項
+- DOING 進行中
+- DONE 已完成
+- LATER 稍後
+- NOW 現在</code></pre>
+                
+                <h4>Block Properties</h4>
+                <pre><code>- 任務標題
+  deadline:: 2026-06-30
+  tags:: #work #important
+  id:: 664f1234-xxxx</code></pre>
+                
+                <h4>WikiLink</h4>
+                <pre><code>[[頁面名稱]]
+[[頁面名稱|別名]]
+((block-id))  // block reference</code></pre>
+                
+                <h4>Tag</h4>
+                <pre><code>#標籤名稱
+tags:: #tag1 #tag2</code></pre>
+                
+                <h4>Journal 檔名格式</h4>
+                <pre><code>journals/2026_06_28.md
+journals/2026_06_29.md</code></pre>
+                
+                <div class="highlight-box">
+                    <strong>重要原則：</strong> 不破壞原始檔案格式，只解析不自動格式化。
+                </div>
+            </section>
+            
+            <!-- Obsidian 相容 -->
+            <section id="obsidian">
+                <h2>🔮 Obsidian 相容性</h2>
+                
+                <h3>Obsidian 架構特點</h3>
+                <ul>
+                    <li><strong>Document-based：</strong> 以文件為核心單位</li>
+                    <li><strong>Vault 結構：</strong>
+                        <ul>
+                            <li><code>.obsidian/</code> - 設定檔</li>
+                            <li><code>attachments/</code> - 附件（常用名稱）</li>
+                            <li>任意資料夾結構</li>
+                        </ul>
+                    </li>
+                    <li><strong>檔案格式：</strong> Markdown + YAML Frontmatter</li>
+                </ul>
+                
+                <h3>支援的 Obsidian 語法</h3>
+                
+                <h4>YAML Frontmatter</h4>
+                <pre><code>---
+title: 文章標題
+tags:
+  - AI
+  - investment
+created: 2026-06-28
+modified: 2026-06-28
+author: Your Name
+---</code></pre>
+                
+                <h4>WikiLink</h4>
+                <pre><code>[[頁面名稱]]
+[[頁面名稱|顯示文字]]
+![[圖片.png]]  // 嵌入圖片
+![[筆記.md]]   // 嵌入其他筆記</code></pre>
+                
+                <h4>Tag</h4>
+                <pre><code>#標籤
+#巢狀/標籤</code></pre>
+                
+                <h4>Internal Link</h4>
+                <pre><code>[[頁面#標題]]
+[[頁面#^block-id]]</code></pre>
+                
+                <h4>Properties (v1.4+)</h4>
+                <pre><code>---
+title: My Note
+type: literature
+status: in-progress
+publish: true
+---</code></pre>
+                
+                <div class="highlight-box">
+                    <strong>重要原則：</strong> 保留 YAML frontmatter 格式，不自動重排。
+                </div>
+            </section>
+            
+            <!-- 配置設計 -->
+            <section id="config">
+                <h2>⚙️ 配置設計</h2>
+                
+                <h3>配置檔位置</h3>
+                <pre><code>%APPDATA%\MarkdownVaultViewer\config.json</code></pre>
+                
+                <h3>配置結構</h3>
+                <pre><code>{
+  "version": "1.0",
+  "recentVaults": [
+    {
+      "path": "C:\\Users\\User\\logseq-all",
+      "type": "Logseq",
+      "lastOpened": "2026-06-28T15:00:00"
+    }
+  ],
+  "editor": {
+    "fontSize": 14,
+    "fontFamily": "Consolas",
+    "theme": "light",
+    "autoSave": true,
+    "autoSaveDelay": 2000,
+    "wordWrap": true,
+    "showLineNumbers": true
+  },
+  "preview": {
+    "showPreview": true,
+    "syncScroll": false,
+    "theme": "github"
+  },
+  "logseq": {
+    "detectLogseq": true,
+    "parseBlocks": true,
+    "showBlockTree": true,
+    "journalFormat": "yyyy_MM_dd"
+  },
+  "obsidian": {
+    "detectObsidian": true,
+    "parseFrontmatter": true,
+    "showProperties": true
+  },
+  "search": {
+    "enableIndex": true,
+    "indexLocation": "%APPDATA%\\MarkdownVaultViewer\\index.db"
+  },
+  "window": {
+    "width": 1200,
+    "height": 800,
+    "splitPosition": 300,
+    "maximized": false
+  }
+}</code></pre>
+                
+                <h3>配置項說明</h3>
+                <table class="config-table">
+                    <thead>
+                        <tr>
+                            <th>配置項</th>
+                            <th>類型</th>
+                            <th>預設值</th>
+                            <th>說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>editor.fontSize</td>
+                            <td>int</td>
+                            <td>14</td>
+                            <td>編輯器字體大小</td>
+                        </tr>
+                        <tr>
+                            <td>editor.autoSave</td>
+                            <td>bool</td>
+                            <td>true</td>
+                            <td>是否自動儲存</td>
+                        </tr>
+                        <tr>
+                            <td>editor.autoSaveDelay</td>
+                            <td>int</td>
+                            <td>2000</td>
+                            <td>自動儲存延遲（毫秒）</td>
+                        </tr>
+                        <tr>
+                            <td>preview.showPreview</td>
+                            <td>bool</td>
+                            <td>true</td>
+                            <td>顯示預覽窗格</td>
+                        </tr>
+                        <tr>
+                            <td>logseq.parseBlocks</td>
+                            <td>bool</td>
+                            <td>true</td>
+                            <td>解析 Logseq block 結構</td>
+                        </tr>
+                        <tr>
+                            <td>obsidian.parseFrontmatter</td>
+                            <td>bool</td>
+                            <td>true</td>
+                            <td>解析 YAML frontmatter</td>
+                        </tr>
+                        <tr>
+                            <td>search.enableIndex</td>
+                            <td>bool</td>
+                            <td>true</td>
+                            <td>啟用搜尋索引</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- 開發指南 -->
+            <section id="development">
+                <h2>👨‍💻 開發指南</h2>
+                
+                <h3>開發環境需求</h3>
+                <ul>
+                    <li>Visual Studio 2022 或 JetBrains Rider</li>
+                    <li>.NET 8 SDK</li>
+                    <li>Windows 10/11</li>
+                    <li>Git</li>
+                </ul>
+                
+                <h3>專案結構</h3>
+                <pre><code>MarkdownVaultViewer/
+├── src/
+│   ├── MarkdownVaultViewer.App/          # WPF 應用程式
+│   │   ├── App.xaml
+│   │   ├── MainWindow.xaml
+│   │   ├── Views/
+│   │   ├── ViewModels/
+│   │   └── Resources/
+│   │
+│   ├── MarkdownVaultViewer.Core/         # 核心邏輯
+│   │   ├── Models/
+│   │   ├── Services/
+│   │   └── Interfaces/
+│   │
+│   ├── MarkdownVaultViewer.Infrastructure/  # 基礎設施
+│   │   ├── FileSystem/
+│   │   ├── Database/
+│   │   └── Settings/
+│   │
+│   └── MarkdownVaultViewer.Tests/        # 測試
+│
+├── docs/                                  # 文件
+│   ├── index.html
+│   ├── architecture.md
+│   ├── logseq-compatibility.md
+│   └── obsidian-compatibility.md
+│
+└── README.md</code></pre>
+                
+                <h3>主要 NuGet 套件</h3>
+                <table class="config-table">
+                    <thead>
+                        <tr>
+                            <th>套件名稱</th>
+                            <th>用途</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Markdig</td>
+                            <td>Markdown 解析</td>
+                        </tr>
+                        <tr>
+                            <td>Microsoft.Web.WebView2</td>
+                            <td>Markdown 預覽</td>
+                        </tr>
+                        <tr>
+                            <td>ICSharpCode.AvalonEdit</td>
+                            <td>文字編輯器</td>
+                        </tr>
+                        <tr>
+                            <td>YamlDotNet</td>
+                            <td>YAML frontmatter 解析</td>
+                        </tr>
+                        <tr>
+                            <td>CommunityToolkit.Mvvm</td>
+                            <td>MVVM 架構</td>
+                        </tr>
+                        <tr>
+                            <td>Microsoft.Data.Sqlite</td>
+                            <td>SQLite 搜尋索引</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>建置與執行</h3>
+                <pre><code># Clone repository
+git clone https://github.com/cywang2gg/MarkdownVaultViewer.git
+cd MarkdownVaultViewer
+
+# 還原 NuGet 套件
+dotnet restore
+
+# 建置專案
+dotnet build
+
+# 執行
+dotnet run --project src/MarkdownVaultViewer.App</code></pre>
+                
+                <h3>開發里程碑</h3>
+                <table class="config-table">
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>目標</th>
+                            <th>預估時間</th>
+                            <th>狀態</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Phase 1</td>
+                            <td>MVP Viewer</td>
+                            <td>3-5 天</td>
+                            <td><span class="status-badge status-progress">進行中</span></td>
+                        </tr>
+                        <tr>
+                            <td>Phase 2</td>
+                            <td>Editor 功能</td>
+                            <td>5-7 天</td>
+                            <td><span class="status-badge status-todo">待開發</span></td>
+                        </tr>
+                        <tr>
+                            <td>Phase 3</td>
+                            <td>Logseq/Obsidian 相容</td>
+                            <td>1-2 週</td>
+                            <td><span class="status-badge status-todo">待開發</span></td>
+                        </tr>
+                        <tr>
+                            <td>Phase 4</td>
+                            <td>Search & Index</td>
+                            <td>1 週</td>
+                            <td><span class="status-badge status-todo">待開發</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- 使用說明 -->
+            <section id="usage">
+                <h2>📖 使用說明</h2>
+                
+                <h3>快速開始</h3>
+                <ol>
+                    <li>開啟 MarkdownVaultViewer</li>
+                    <li>點擊 <strong>File → Open Vault</strong></li>
+                    <li>選擇你的 Logseq 或 Obsidian 資料夾</li>
+                    <li>程式會自動判斷類型並載入</li>
+                </ol>
+                
+                <h3>介面說明</h3>
+                <pre><code>┌─────────────┬──────────────────┬─────────────────┐
+│ File Tree   │ Markdown Editor  │ Live Preview    │
+│             │                  │                 │
+│ pages/      │ # Title          │ &lt;h1&gt;Title&lt;/h1&gt;  │
+│ journals/   │                  │ Rendered        │
+│ assets/     │ [[Link]]         │ Markdown        │
+│             │                  │                 │
+├─────────────┴──────────────────┴─────────────────┤
+│ Backlinks | Tags | Properties | Logseq Blocks   │
+└──────────────────────────────────────────────────┘</code></pre>
+                
+                <h3>快捷鍵</h3>
+                <table class="config-table">
+                    <thead>
+                        <tr>
+                            <th>快捷鍵</th>
+                            <th>功能</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ctrl+O</td>
+                            <td>Open Vault</td>
+                        </tr>
+                        <tr>
+                            <td>Ctrl+S</td>
+                            <td>Save</td>
+                        </tr>
+                        <tr>
+                            <td>Ctrl+F</td>
+                            <td>Find in file</td>
+                        </tr>
+                        <tr>
+                            <td>Ctrl+P</td>
+                            <td>Quick open</td>
+                        </tr>
+                        <tr>
+                            <td>Ctrl+Shift+F</td>
+                            <td>Global search</td>
+                        </tr>
+                        <tr>
+                            <td>F11</td>
+                            <td>Toggle fullscreen</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h3>Vault 類型判斷規則</h3>
+                <ul>
+                    <li><strong>Logseq：</strong> 存在 <code>logseq/</code> 資料夾，或 <code>pages/</code> + <code>journals/</code></li>
+                    <li><strong>Obsidian：</strong> 存在 <code>.obsidian/</code> 資料夾</li>
+                    <li><strong>Normal：</strong> 一般 Markdown 資料夾</li>
+                </ul>
+                
+                <h3>注意事項</h3>
+                <div class="highlight-box">
+                    <ul>
+                        <li>✅ 程式不會自動修改你的原始檔案</li>
+                        <li>✅ 所有編輯都需要手動儲存（除非開啟 auto-save）</li>
+                        <li>✅ Logseq block 結構會被保留</li>
+                        <li>✅ YAML frontmatter 格式會被保留</li>
+                        <li>⚠️ 建議先備份你的 vault 再使用</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>MarkdownVaultViewer © 2026 | 開發者: cywang2gg</p>
+            <p>GitHub: <a href="https://github.com/cywang2gg/MarkdownVaultViewer" style="color: #667eea;">https://github.com/cywang2gg/MarkdownVaultViewer</a></p>
+        </footer>
+    </div>
+</body>
+</html>

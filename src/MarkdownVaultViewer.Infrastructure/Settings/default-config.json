@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "recentVaults": [],
+  "editor": {
+    "fontSize": 14,
+    "fontFamily": "Consolas",
+    "theme": "light",
+    "autoSave": true,
+    "autoSaveDelay": 2000
+  },
+  "preview": {
+    "showPreview": true,
+    "theme": "github"
+  },
+  "logseq": {
+    "parseBlocks": true,
+    "showBlockTree": true
+  },
+  "obsidian": {
+    "parseFrontmatter": true
+  },
+  "search": {
+    "enableIndex": true
+  },
+  "window": {
+    "width": 1200,
+    "height": 800,
+    "splitPosition": 300
+  }
+}
