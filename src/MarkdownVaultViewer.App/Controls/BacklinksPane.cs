@@ -1,6 +1,8 @@
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using MarkdownVaultViewer.App.ViewModels;
+using MarkdownVaultViewer.Core.Models;
 
 namespace MarkdownVaultViewer.App.Controls;
 

@@ -2,6 +2,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using YamlDotNet.Serialization;
 using System.Windows;
+using MarkdownVaultViewer.Core.Models;
 
 namespace MarkdownVaultViewer.App.Controls;
 

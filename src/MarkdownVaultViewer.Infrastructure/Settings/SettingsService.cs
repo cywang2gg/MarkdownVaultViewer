@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace MarkdownVaultViewer.Infrastructure.Settings;
 
 /// <summary>

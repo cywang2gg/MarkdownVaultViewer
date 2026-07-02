@@ -1,6 +1,7 @@
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows;
+using MarkdownVaultViewer.Infrastructure.Search;
 
 namespace MarkdownVaultViewer.App.Controls;
 

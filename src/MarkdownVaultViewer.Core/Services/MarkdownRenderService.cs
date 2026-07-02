@@ -1,3 +1,5 @@
+using MarkdownVaultViewer.Core.Interfaces;
+using MarkdownVaultViewer.Core.Models;
 using System.Text.RegularExpressions;
 
 namespace MarkdownVaultViewer.Core.Services;
@@ -12,7 +14,6 @@ public class MarkdownRenderService : IMarkdownRenderService
     public MarkdownRenderService()
     {
         _pipeline = new Markdig.MarkdownPipelineBuilder()
-            .UseAdvancedExtensions()
             .Build();
     }
     

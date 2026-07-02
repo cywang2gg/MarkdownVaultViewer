@@ -1,6 +1,5 @@
-using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Documents;
+using MarkdownVaultViewer.Core.Interfaces;
+using MarkdownVaultViewer.Core.Models;
 using System.IO;
 using System.Text;
 using System.Text.Json;

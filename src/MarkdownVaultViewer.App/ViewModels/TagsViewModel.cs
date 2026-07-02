@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MarkdownVaultViewer.Core.Interfaces;
 using System.Collections.ObjectModel;
 
 namespace MarkdownVaultViewer.App.ViewModels;

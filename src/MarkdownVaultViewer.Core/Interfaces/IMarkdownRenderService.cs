@@ -1,3 +1,5 @@
+using MarkdownVaultViewer.Core.Models;
+
 namespace MarkdownVaultViewer.Core.Interfaces;
 
 /// <summary>

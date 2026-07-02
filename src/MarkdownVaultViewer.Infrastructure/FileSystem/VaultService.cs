@@ -1,3 +1,7 @@
+using MarkdownVaultViewer.Core.Interfaces;
+using MarkdownVaultViewer.Core.Models;
+using MarkdownVaultViewer.Core.Services;
+
 namespace MarkdownVaultViewer.Infrastructure.FileSystem;
 
 public class VaultService : IVaultService

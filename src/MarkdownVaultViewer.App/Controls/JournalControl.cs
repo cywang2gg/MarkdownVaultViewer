@@ -1,7 +1,9 @@
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System;
 using System.Globalization;
+using Calendar = System.Windows.Controls.Calendar;
 
 namespace MarkdownVaultViewer.App.Controls;
 

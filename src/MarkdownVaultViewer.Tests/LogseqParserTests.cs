@@ -1,4 +1,5 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using MarkdownVaultViewer.Core.Models;
 using MarkdownVaultViewer.Core.Services;
 
 namespace MarkdownVaultViewer.Tests;

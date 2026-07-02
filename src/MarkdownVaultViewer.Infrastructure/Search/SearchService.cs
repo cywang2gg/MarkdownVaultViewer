@@ -1,3 +1,4 @@
+using MarkdownVaultViewer.Core.Models;
 using Microsoft.Data.Sqlite;
 using System.Collections.Concurrent;
 
@@ -90,7 +91,7 @@ public class SearchService
         ";
         insertCmd.Parameters.AddWithValue("$title", note.Title);
         insertCmd.Parameters.AddWithValue("$content", note.RawMarkdown);
-        insertCmd.Parameters.AddWithValue("$tags", note.Tags.Select(t => t.Name).Join(" "));
+        insertCmd.Parameters.AddWithValue("$tags", string.Join(" ", note.Tags.Select(t => t.Name)));
         insertCmd.Parameters.AddWithValue("$filepath", note.FilePath);
         insertCmd.ExecuteNonQuery();
         

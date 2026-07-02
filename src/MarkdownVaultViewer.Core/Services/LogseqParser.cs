@@ -1,3 +1,5 @@
+using MarkdownVaultViewer.Core.Interfaces;
+using MarkdownVaultViewer.Core.Models;
 using System.Text.RegularExpressions;
 
 namespace MarkdownVaultViewer.Core.Services;

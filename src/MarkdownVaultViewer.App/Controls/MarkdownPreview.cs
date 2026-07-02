@@ -1,10 +1,10 @@
 using System.Windows.Controls;
-using Microsoft.Web.WebView2.WinForms;
+using Microsoft.Web.WebView2.Wpf;
 
 namespace MarkdownVaultViewer.App.Controls;
 
 /// <summary>
-/// WebView2 預覽控制項
+/// WebView2 預覽控制項（WPF 版本）
 /// </summary>
 public class MarkdownPreview : UserControl
 {
@@ -12,30 +12,24 @@ public class MarkdownPreview : UserControl
     
     public MarkdownPreview()
     {
-        _webView = new WebView2
-        {
-            DefaultBackgroundColor = System.Drawing.Color.White
-        };
-        
+        _webView = new WebView2();
         Content = _webView;
-        
-        InitializeWebView();
     }
     
-    private async void InitializeWebView()
-    {
-        await _webView.EnsureCoreWebView2Async(null);
-    }
-    
-    public async void RenderHtml(string html)
+    public void RenderHtml(string html)
     {
         var fullHtml = GenerateFullHtml(html);
-        _webView.CoreWebView2.NavigateToString(fullHtml);
+        _webView.NavigateToString(fullHtml);
     }
     
-    public async void NavigateToUrl(string url)
+    public void NavigateToUrl(string url)
     {
         _webView.CoreWebView2.Navigate(url);
+    }
+    
+    public async Task EnsureInitializedAsync()
+    {
+        await _webView.EnsureCoreWebView2Async(null);
     }
     
     private string GenerateFullHtml(string content)
@@ -52,27 +46,11 @@ public class MarkdownPreview : UserControl
             padding: 20px;
             max-width: 800px;
         }}
-        h1, h2, h3 {{
-            color: #333;
-        }}
-        code {{
-            background: #f5f5f5;
-            padding: 2px 6px;
-            border-radius: 3px;
-        }}
-        pre {{
-            background: #2d2d2d;
-            color: #f8f8f2;
-            padding: 15px;
-            border-radius: 5px;
-        }}
-        .wiki-link {{
-            color: #667eea;
-            text-decoration: none;
-        }}
-        .wiki-link:hover {{
-            text-decoration: underline;
-        }}
+        h1, h2, h3 {{ color: #333; }}
+        code {{ background: #f5f5f5; padding: 2px 6px; border-radius: 3px; }}
+        pre {{ background: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; }}
+        .wiki-link {{ color: #667eea; text-decoration: none; }}
+        .wiki-link:hover {{ text-decoration: underline; }}
     </style>
 </head>
 <body>

@@ -61,7 +61,7 @@ public class ExportDialog : Window
         _outputPathBox = new TextBox
         {
             Margin = new Thickness(10, 5, 5, 10),
-            Padding = new Thickness(5)
+            Padding = new Thickness(5, 5, 5, 5)
         };
         pathGrid.Children.Add(_outputPathBox);
         Grid.SetColumn(_outputPathBox, 0);
@@ -70,7 +70,7 @@ public class ExportDialog : Window
         {
             Content = "Browse",
             Margin = new Thickness(5, 5, 10, 10),
-            Padding = new Thickness(10, 5)
+            Padding = new Thickness(10, 5, 10, 5)
         };
         browseButton.Click += BrowseButton_Click;
         pathGrid.Children.Add(browseButton);
@@ -94,14 +94,14 @@ public class ExportDialog : Window
         {
             Orientation = Orientation.Horizontal,
             HorizontalAlignment = HorizontalAlignment.Right,
-            Margin = new Thickness(10)
+            Margin = new Thickness(10, 10, 10, 10)
         };
         
         var exportButton = new Button
         {
             Content = "Export",
-            Padding = new Thickness(20, 5),
-            Margin = new Thickness(5),
+            Padding = new Thickness(20, 5, 20, 5),
+            Margin = new Thickness(5, 5, 5, 5),
             Background = new SolidColorBrush(Color.FromRgb(102, 126, 234)),
             Foreground = Brushes.White
         };
@@ -111,8 +111,8 @@ public class ExportDialog : Window
         var cancelButton = new Button
         {
             Content = "Cancel",
-            Padding = new Thickness(20, 5),
-            Margin = new Thickness(5)
+            Padding = new Thickness(20, 5, 20, 5),
+            Margin = new Thickness(5, 5, 5, 5)
         };
         cancelButton.Click += (s, e) => DialogResult = false;
         buttonPanel.Children.Add(cancelButton);

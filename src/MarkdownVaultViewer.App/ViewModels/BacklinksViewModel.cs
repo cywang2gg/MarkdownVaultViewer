@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MarkdownVaultViewer.Core.Interfaces;
 using MarkdownVaultViewer.Core.Models;
 using System.Collections.ObjectModel;
 
@@ -63,7 +64,7 @@ public partial class BacklinksViewModel : ObservableObject
             }
         }
         
-        return snippetLines.Join("\n");
+        return string.Join("\n", snippetLines);
     }
 }
 
