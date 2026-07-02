@@ -393,7 +393,7 @@
             <section id="features">
                 <h2>🎯 功能規劃</h2>
                 
-                <h3>Phase 1: MVP Viewer <span class="status-badge status-progress">開發中</span></h3>
+                <h3>Phase 1: MVP Viewer <span class="status-badge status-done">已完成</span></h3>
                 <table class="config-table">
                     <thead>
                         <tr>
@@ -405,90 +405,125 @@
                     <tbody>
                         <tr>
                             <td>Open Vault</td>
-                            <td><span class="status-badge status-progress">進行中</span></td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                             <td>開啟資料夾並自動判斷類型（Logseq/Obsidian）</td>
                         </tr>
                         <tr>
                             <td>File Tree</td>
-                            <td><span class="status-badge status-todo">待開發</span></td>
-                            <td>左側檔案樹狀結構</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
+                            <td>左側檔案樹狀結構（FileTreeControl）</td>
                         </tr>
                         <tr>
                             <td>Markdown Preview</td>
-                            <td><span class="status-badge status-todo">待開發</span></td>
-                            <td>WebView2 即時預覽</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
+                            <td>WebView2 即時預覽（MarkdownPreview）</td>
                         </tr>
                         <tr>
                             <td>WikiLink 支援</td>
-                            <td><span class="status-badge status-todo">待開發</span></td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                             <td>[[Page]] 連結解析與點擊</td>
                         </tr>
                     </tbody>
                 </table>
                 
-                <h3>Phase 2: Editor</h3>
+                <h3>Phase 2: Editor <span class="status-badge status-done">已完成</span></h3>
                 <table class="config-table">
                     <thead>
                         <tr>
                             <th>功能</th>
+                            <th>狀態</th>
                             <th>說明</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td>Markdown Editor</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                             <td>AvalonEdit 編輯器，語法高亮</td>
                         </tr>
                         <tr>
                             <td>Split View</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                             <td>左編輯、右預覽</td>
                         </tr>
                         <tr>
                             <td>Auto-save</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                             <td>自動儲存</td>
                         </tr>
                         <tr>
                             <td>Syntax Highlight</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                             <td>Markdown 語法高亮</td>
                         </tr>
                     </tbody>
                 </table>
                 
-                <h3>Phase 3: Logseq/Obsidian 相容</h3>
+                <h3>Phase 3: Logseq/Obsidian 相容 <span class="status-badge status-done">已完成</span></h3>
                 <table class="config-table">
                     <thead>
                         <tr>
                             <th>功能</th>
+                            <th>狀態</th>
                             <th>說明</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td>YAML Frontmatter</td>
-                            <td>解析與編輯 Obsidian properties</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
+                            <td>解析與編輯 Obsidian properties（FrontmatterEditor）</td>
                         </tr>
                         <tr>
                             <td>Logseq Blocks</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                             <td>解析 block tree、TODO/DOING/DONE</td>
                         </tr>
                         <tr>
                             <td>Backlinks</td>
-                            <td>顯示反向連結</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
+                            <td>顯示反向連結（BacklinksPane）</td>
                         </tr>
                         <tr>
                             <td>Tags</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                             <td>tag 提取與瀏覽</td>
                         </tr>
                     </tbody>
                 </table>
                 
-                <h3>Phase 4: Search & Index</h3>
-                <ul>
-                    <li>SQLite FTS5 全文搜尋</li>
-                    <li>Tag 搜尋</li>
-                    <li>Link graph</li>
-                    <li>Recent files</li>
-                </ul>
+                <h3>Phase 4: Search & Index <span class="status-badge status-done">已完成</span></h3>
+                <table class="config-table">
+                    <thead>
+                        <tr>
+                            <th>功能</th>
+                            <th>狀態</th>
+                            <th>說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SQLite FTS5 全文搜尋</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
+                            <td>SearchService + SearchPane 全文索引與搜尋</td>
+                        </tr>
+                        <tr>
+                            <td>Graph View</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
+                            <td>GraphViewControl 視覺化關聯圖</td>
+                        </tr>
+                        <tr>
+                            <td>Export（HTML/JSON）</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
+                            <td>ExportService + ExportDialog 匯出功能</td>
+                        </tr>
+                        <tr>
+                            <td>Journal Control</td>
+                            <td><span class="status-badge status-done">已完成</span></td>
+                            <td>JournalControl 日記日曆瀏覽</td>
+                        </tr>
+                    </tbody>
+                </table>
             </section>
             
             <!-- Logseq 相容 -->
@@ -732,21 +767,53 @@ publish: true
 │   ├── MarkdownVaultViewer.App/          # WPF 應用程式
 │   │   ├── App.xaml
 │   │   ├── MainWindow.xaml
-│   │   ├── Views/
-│   │   ├── ViewModels/
-│   │   └── Resources/
+│   │   ├── Controls/                     # 自訂控制項
+│   │   │   ├── FileTreeControl.cs
+│   │   │   ├── MarkdownPreview.cs
+│   │   │   ├── MarkdownEditor.cs
+│   │   │   ├── BacklinksPane.cs
+│   │   │   ├── FrontmatterEditor.cs
+│   │   │   ├── SearchPane.cs
+│   │   │   ├── GraphViewControl.cs
+│   │   │   ├── JournalControl.cs
+│   │   │   └── ExportDialog.cs
+│   │   └── ViewModels/
+│   │       ├── MainWindowViewModel.cs
+│   │       ├── SearchViewModel.cs
+│   │       ├── BacklinksViewModel.cs
+│   │       └── TagsViewModel.cs
 │   │
 │   ├── MarkdownVaultViewer.Core/         # 核心邏輯
 │   │   ├── Models/
+│   │   │   ├── Vault.cs
+│   │   │   ├── NoteFile.cs
+│   │   │   ├── Block.cs
+│   │   │   ├── WikiLink.cs
+│   │   │   ├── FrontMatter.cs
+│   │   │   └── Tag.cs
 │   │   ├── Services/
+│   │   │   ├── LogseqParser.cs
+│   │   │   ├── ObsidianParser.cs
+│   │   │   └── MarkdownRenderService.cs
 │   │   └── Interfaces/
+│   │       ├── IVaultService.cs
+│   │       ├── ILogseqParser.cs
+│   │       ├── IObsidianParser.cs
+│   │       └── IMarkdownRenderService.cs
 │   │
 │   ├── MarkdownVaultViewer.Infrastructure/  # 基礎設施
 │   │   ├── FileSystem/
-│   │   ├── Database/
+│   │   │   └── VaultService.cs
+│   │   ├── Search/
+│   │   │   └── SearchService.cs
+│   │   ├── Export/
+│   │   │   └── ExportService.cs
 │   │   └── Settings/
+│   │       ├── SettingsService.cs
+│   │       └── default-config.json
 │   │
 │   └── MarkdownVaultViewer.Tests/        # 測試
+│       └── LogseqParserTests.cs
 │
 ├── docs/                                  # 文件
 │   ├── index.html
@@ -821,25 +888,25 @@ dotnet run --project src/MarkdownVaultViewer.App</code></pre>
                             <td>Phase 1</td>
                             <td>MVP Viewer</td>
                             <td>3-5 天</td>
-                            <td><span class="status-badge status-progress">進行中</span></td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                         </tr>
                         <tr>
                             <td>Phase 2</td>
                             <td>Editor 功能</td>
                             <td>5-7 天</td>
-                            <td><span class="status-badge status-todo">待開發</span></td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                         </tr>
                         <tr>
                             <td>Phase 3</td>
                             <td>Logseq/Obsidian 相容</td>
                             <td>1-2 週</td>
-                            <td><span class="status-badge status-todo">待開發</span></td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                         </tr>
                         <tr>
                             <td>Phase 4</td>
                             <td>Search & Index</td>
                             <td>1 週</td>
-                            <td><span class="status-badge status-todo">待開發</span></td>
+                            <td><span class="status-badge status-done">已完成</span></td>
                         </tr>
                     </tbody>
                 </table>

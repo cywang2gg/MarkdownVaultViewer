@@ -103,7 +103,7 @@ public class SearchPane : UserControl
         snippetFactory.SetValue(TextBlock.TextWrappingProperty, TextWrapping.Wrap);
         
         factory.AppendChild(titleFactory);
-        factory.AppendChild(previewFactory);
+        factory.AppendChild(snippetFactory);
         
         template.VisualTree = factory;
         return template;
